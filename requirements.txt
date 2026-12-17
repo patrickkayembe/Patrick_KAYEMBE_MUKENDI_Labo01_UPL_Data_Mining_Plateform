@@ -1,0 +1,12 @@
+# Dépendances Python du LAB-01 (environnement .venv_lab, Python 3.11)
+pandas==3.1.2
+numpy==2.4.6
+pyarrow==26.0.1
+openpyxl==3.1.5
+SQLAlchemy==2.1.10
+pyodbc==5.5.0
+psycopg2-binary==2.9.13
+boto3==1.44.23
+s3fs
+python-dotenv==1.2.4
+kedro==1.9.0

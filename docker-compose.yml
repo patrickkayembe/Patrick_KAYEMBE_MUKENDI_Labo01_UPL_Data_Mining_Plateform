@@ -1,0 +1,18 @@
+# MinIO - Data Lake du LAB-01
+# Les identifiants sont lus depuis le fichier .env (non publié).
+# Note : quay.io/minio/minio n'est plus téléchargeable anonymement depuis
+# septembre 2026 ; on utilise le fork communautaire pgsty/minio.
+services:
+  minio:
+    image: pgsty/minio:latest
+    container_name: upl-minio
+    command: server /data --console-address ":9001"
+    ports:
+      - "9000:9000"   # API S3
+      - "9001:9001"   # Console web
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ACCESS_KEY}
+      MINIO_ROOT_PASSWORD: ${MINIO_SECRET_KEY}
+    volumes:
+      - ./minio-data:/data
+    restart: unless-stopped
